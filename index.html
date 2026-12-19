@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mona Portrait: Iterations</title>
+<meta name="description" content="How an AI-driven interactive Mona Lisa (TouchDesigner + LivePortrait) evolved from Nov 29 to Dec 19, 2026, including rejected routes.">
+<style>
+:root{--bg:#f6f3ec;--fg:#1d1b17;--mut:#6b6458;--card:#fffdf8;--line:#e2dccf;--kept:#2f7d4f;--rej:#a8412f;--mid:#9a7a2a}
+@media (prefers-color-scheme:dark){:root{--bg:#16140f;--fg:#ece6d8;--mut:#a59c8a;--card:#1f1c16;--line:#353026}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,"Segoe UI","Noto Sans TC",sans-serif;padding:0 16px}
+header,main,footer{max-width:1100px;margin:0 auto}
+header{padding:48px 0 16px}
+h1{font:600 clamp(26px,4vw,40px)/1.15 Georgia,"Times New Roman",serif;margin:0 0 12px}
+.lede{color:var(--mut);max-width:760px;margin:0 0 8px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:16px 0 0}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:currentColor}
+.l-kept{color:var(--kept)}.l-rej{color:var(--rej)}.l-mid{color:var(--mid)}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding:24px 0}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--mid);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column}
+.card.kept{border-top-color:var(--kept)}.card.rej{border-top-color:var(--rej)}
+.meta{font-size:12px;color:var(--mut);display:flex;gap:8px;flex-wrap:wrap}
+.st{margin-left:auto;font-weight:600}
+.kept .st{color:var(--kept)}.rej .st{color:var(--rej)}.mid .st{color:var(--mid)}
+h2{font:600 17px/1.3 Georgia,serif;margin:6px 0 10px}
+.hero{width:100%;max-height:300px;object-fit:contain;background:#111;border-radius:4px}
+.none{height:140px;display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(45deg,transparent 0 8px,var(--line) 8px 9px);color:var(--mut);border-radius:4px;font-size:13px}
+p{margin:8px 0 0;font-size:14px}
+.files{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.files a{font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:3px;padding:1px 6px;text-decoration:none;overflow-wrap:anywhere}
+.more{margin-top:auto;padding-top:10px;font-size:13px;color:var(--fg)}
+footer{color:var(--mut);font-size:13px;padding:8px 0 40px}
+footer a,header a{color:inherit}
+</style>
+</head>
+<body>
+<header>
+<h1>Mona Portrait: Iterations</h1>
+<p class="lede">An AI-driven interactive Mona Lisa for the exhibition <i>Framed Perception</i> (《框界視域》). The viewer's face drives the painting live: head turns, blinks, mouth and smile, built with TouchDesigner, LivePortrait and MediaPipe on a 4 GB laptop GPU. These are the 17 steps from the first paper puppet (Nov 29, 2026) to the baseline (Dec 19, 2026), including the routes that were rejected.</p>
+<p class="lede">By Tsai Tsung-Ho (蔡宗和) · <a href="https://github.com/Rextsai0728/mona-portrait-iterations">Source, notes and architecture on GitHub</a></p>
+<div class="legend"><span class="l-kept">kept / base</span><span class="l-mid">intermediate / backup</span><span class="l-rej">rejected</span></div>
+</header>
+<main>
+<article class="card mid">
+<div class="meta"><span class="wk">W45–W47</span> <span class="dt">Nov 6–23</span> <span class="st">context</span></div>
+<h2>Prelude: camera portraits (p5.js → TouchDesigner)</h2><div class="none">No media for this step<br><small>video coming soon / not recordable without showing a real face</small></div>
+<p><b>What:</b> Camera-driven portrait sketches (digital-rain body, FaceMesh ripples) ported to TouchDesigner. This is the start of the exhibition.</p><p><b>Outcome:</b> Not the Mona Lisa yet. It introduced &quot;face drives image&quot; and the digital-rain look.</p>
+<div class="files"></div>
+<a class="more" href="https://github.com/Rextsai0728/mona-portrait-iterations/blob/main/versions/2026-11-06_prelude-matrix-text-portrait/notes.md">Full notes →</a>
+</article>
+<article class="card rej">
+<div class="meta"><span class="wk">W48</span> <span class="dt">Nov 29</span> <span class="st">rejected</span></div>
+<h2>v0 Paper-puppet Mona (MediaPipe, no AI)</h2><img class="hero" src="versions/2026-11-29_paper-puppet-mediapipe/source_portrait.jpg" alt="v0 Paper-puppet Mona (MediaPipe, no AI)" loading="lazy">
+<p><b>What:</b> MediaPipe face values drive a 2D cut-out warp: blink, mouth, tilt, lean. 60 FPS. The camera goes through OBS Virtual Camera from day one.</p><p><b>Outcome:</b> Looked like a cut-out, and it cannot invent pixels (teeth, the side of the face). On the Dec 19 re-test it showed nothing.</p>
+<div class="files"><a href="versions/2026-11-29_paper-puppet-mediapipe/source_portrait.jpg" target="_blank">source_portrait.jpg</a></div>
+<a class="more" href="https://github.com/Rextsai0728/mona-portrait-iterations/blob/main/versions/2026-11-29_paper-puppet-mediapipe/notes.md">Full notes →</a>
+</article>
+<article class="card mid">
+<div class="meta"><span class="wk">W48</span> <span class="dt">Nov 29</span> <span class="st">superseded</span></div>
+<h2>v0.5 First LivePortrait hook-up</h2><div class="none">No media for this step<br><small>video coming soon / not recordable without showing a real face</small></div>
+<p><b>What:</b> Installed FasterLivePortrait (TensorRT) on a 4 GB RTX 3050 and screen-grabbed its window into TouchDesigner as an &quot;AI&quot; option.</p><p><b>Outcome:</b> A screen grab is fragile. It showed the AI must be a separate engine with a real interface (built Dec 2 as OSC + Spout).</p>
+<div class="files"></div>
+<a class="more" href="https://github.com/Rextsai0728/mona-portrait-iterations/blob/main/versions/2026-11-29_first-liveportrait-hookup/notes.md">Full notes →</a>
+</article>
+<article class="card mid">
+<div class="meta"><span class="wk">W49</span> <span class="dt">Nov 30</span> <span class="st">intermediate</span></div>
+<h2>v1 Layered body + AI head (class Work #7)</h2><img class="hero" src="versions/2026-11-30_work7-avatar-layered-head/thumb.gif" alt="v1 Layered body + AI head (class Work #7)" loading="lazy">
+<p><b>What:</b> The painting is split into a body layer, a background plate and an AI-animated head composited over Spout. It is one scene of a gesture-switching class project.</p><p><b>Outcome:</b> A dark seam at the neck, and weaker motion than the official demo.</p>
+<div class="files"><a href="versions/2026-11-30_work7-avatar-layered-head/baseline_ai_head.mp4" target="_blank">baseline_ai_head.mp4</a><a href="versions/2026-11-30_work7-avatar-layered-head/body_layer_no_head.jpg" target="_blank">body_layer_no_head.jpg</a><a href="versions/2026-11-30_work7-avatar-layered-head/portrait_canvas.jpg" target="_blank">portrait_canvas.jpg</a></div>
+<a class="more" href="https://github.com/Rextsai0728/mona-portrait-iterations/blob/main/versions/2026-11-30_work7-avatar-layered-head/notes.md">Full notes →</a>
+</article>
+<article class="card kept">
+<div class="meta"><span class="wk">W49</span> <span class="dt">Dec 1</span> <span class="st">kept (reference)</span></div>
+<h2>v2 Head refinement, the author&#x27;s &quot;first success&quot;</h2><img class="hero" src="versions/2026-12-01_work7-v7-head-refinement/thumb.gif" alt="v2 Head refinement, the author&#x27;s &quot;first success&quot;" loading="lazy">
+<p><b>What:</b> Head-pose fixes (eyebrow read as pitch, face-length estimate, recenter/calibrate), background separation 100 → 7 ms, post-processing checked against official FLP. AI about 8 FPS / TD 60.</p><p><b>Outcome:</b> On Dec 19 the author picked this as the first version that behaved the way he meant. The final base returns to this feel.</p>
+<div class="files"><a href="versions/2026-12-01_work7-v7-head-refinement/official_vs_v7.mp4" target="_blank">official_vs_v7.mp4</a><a href="versions/2026-12-01_work7-v7-head-refinement/v7_output.mp4" target="_blank">v7_output.mp4</a><a href="versions/2026-12-01_work7-v7-head-refinement/detail_zoom_montage.jpg" target="_blank">detail_zoom_montage.jpg</a><a href="versions/2026-12-01_work7-v7-head-refinement/td_contact_sheet.jpg" target="_blank">td_contact_sheet.jpg</a></div>
+<a class="more" href="https://github.com/Rextsai0728/mona-portrait-iterations/blob/main/versions/2026-12-01_work7-v7-head-refinement/notes.md">Full notes →</a>
+</article>
+<article class="card rej">
+<div class="meta"><span class="wk">W49</span> <span class="dt">Dec 1</span> <span class="st">rejected</span></div>
+<h2>v3 LivePortrait Interactive Portrait v1 (standalone)</h2><img class="hero" src="versions/2026-12-01_lp-v1-standalone/thumb.gif" alt="v3 LivePortrait Interactive Portrait v1 (standalone)" loading="lazy">
+<p><b>What:</b> Its own toe: auto-start, status text, frozen-camera warning. 12 parameter sweeps (filters, mouth gamma, expression gain) on recorded clips.</p><p><b>Outcome:</b> The frame zoomed and bounced with the viewer. New rule: the frame never moves.</p>
+<div class="files"><a href="versions/2026-12-01_lp-v1-standalone/engine_v10_rec.mp4" target="_blank">engine_v10_rec.mp4</a><a href="versions/2026-12-01_lp-v1-standalone/1_loading.jpg" target="_blank">1_loading.jpg</a><a href="versions/2026-12-01_lp-v1-standalone/2_ai_running.jpg" target="_blank">2_ai_running.jpg</a><a href="versions/2026-12-01_lp-v1-standalone/param_sweep_grid.jpg" target="_blank">param_sweep_grid.jpg</a></div>
+<a class="more" href="https://github.com/Rextsai0728/mona-portrait-iterations/blob/main/versions/2026-12-01_lp-v1-standalone/notes.md">Full notes →</a>
+</article>
+<article class="card rej">
+<div class="meta"><span class="wk">W49</span> <span class="dt">Dec 2–4</span> <span class="st">rejected (Dec 19)</span></div>
+<h2>v4 Node version: AI engine + TD nodes, 23 effects, gallery</h2><img class="hero" src="versions/2026-12-02_v2-node-based-fx-gallery/thumb.gif" alt="v4 Node version: AI engine + TD nodes, 23 effects, gallery" loading="lazy">
+<p><b>What:</b> New architecture: the Python engine does only AI and sends OSC + Spout; motion in CHOPs, compositing in TOPs. 23 framing effects, portrait gallery, blink fix, red/blue (BGR) bug fixed upstream, 2-hour soak test.</p><p><b>Outcome:</b> 2D warping stretched the head on large moves (&quot;giraffe neck&quot;). Effects were more than the piece needed. The interface was kept.</p>
+<div class="files"><a href="versions/2026-12-02_v2-node-based-fx-gallery/fx_slideshow.mp4" target="_blank">fx_slideshow.mp4</a><a href="versions/2026-12-02_v2-node-based-fx-gallery/td_recording_2s.mp4" target="_blank">td_recording_2s.mp4</a><a href="versions/2026-12-02_v2-node-based-fx-gallery/fx_overview_23.jpg" target="_blank">fx_overview_23.jpg</a><a href="versions/2026-12-02_v2-node-based-fx-gallery/fx_sheet_A.jpg" target="_blank">fx_sheet_A.jpg</a><a href="versions/2026-12-02_v2-node-based-fx-gallery/gallery_frame.jpg" target="_blank">gallery_frame.jpg</a><a href="versions/2026-12-02_v2-node-based-fx-gallery/multi_portrait_test.jpg" target="_blank">multi_portrait_test.jpg</a></div>
+<a class="more" href="https://github.com/Rextsai0728/mona-portrait-iterations/blob/main/versions/2026-12-02_v2-node-based-fx-gallery/notes.md">Full notes →</a>
+</article>
+<article class="card rej">
+<div class="meta"><span class="wk">W49</span> <span class="dt">Dec 3</span> <span class="st">rejected</span></div>
+<h2>Rejected: 2D &quot;pop-out&quot; head (lonely idle)</h2><img class="hero" src="versions/2026-12-03_popout-2d-head-rejected/thumb.gif" alt="Rejected: 2D &quot;pop-out&quot; head (lonely idle)" loading="lazy">
+<p><b>What:</b> When nobody watches she is &quot;lonely&quot;: the head is masked and moved above the frame with a shadow and a scripted attract loop. GPU about 2 ms.</p><p><b>Outcome:</b> A flat cut-out moving out of the frame reads as a stretched neck or a sticker, not a 3D person.</p>
+<div class="files"><a href="versions/2026-12-03_popout-2d-head-rejected/popout_lfo.mp4" target="_blank">popout_lfo.mp4</a><a href="versions/2026-12-03_popout-2d-head-rejected/popout_csv_t15.jpg" target="_blank">popout_csv_t15.jpg</a></div>
+<a class="more" href="https://github.com/Rextsai0728/mona-portrait-iterations/blob/main/versions/2026-12-03_popout-2d-head-rejected/notes.md">Full notes →</a>
+</article>
+<article class="card mid">
+<div class="meta"><span class="wk">W49</span> <span class="dt">Dec 3</span> <span class="st">backup</span></div>
+<h2>Route: Blender pre-rendered &quot;lonely&quot; / &quot;unstable&quot; clips</h2><img class="hero" src="versions/2026-12-03_v9-blender-popout-clips/thumb.gif" alt="Route: Blender pre-rendered &quot;lonely&quot; / &quot;unstable&quot; clips" loading="lazy">
+<p><b>What:</b> Blender renders 1280×800 clips of the painting on a wall. TD plays them when nobody is present. This follows the rule &quot;heavy effects are pre-rendered, TD only plays them&quot;.</p><p><b>Outcome:</b> Still based on stretching the 2D painting, and the switch between live AI and clip was visible.</p>
+<div class="files"><a href="versions/2026-12-03_v9-blender-popout-clips/lonely_idle.mp4" target="_blank">lonely_idle.mp4</a><a href="versions/2026-12-03_v9-blender-popout-clips/unstable.mp4" target="_blank">unstable.mp4</a><a href="versions/2026-12-03_v9-blender-popout-clips/A_interactive.jpg" target="_blank">A_interactive.jpg</a><a href="versions/2026-12-03_v9-blender-popout-clips/B_lonely_1s.jpg" target="_blank">B_lonely_1s.jpg</a><a href="versions/2026-12-03_v9-blender-popout-clips/E_unstable.jpg" target="_blank">E_unstable.jpg</a></div>
+<a class="more" href="https://github.com/Rextsai0728/mona-portrait-iterations/blob/main/versions/2026-12-03_v9-blender-popout-clips/notes.md">Full notes →</a>
+</article>
+<article class="card kept">
+<div class="meta"><span class="wk">W49</span> <span class="dt">Dec 3–4</span> <span class="st">partly kept (ideas)</span></div>
+<h2>Route: v11 TripoSR 3D + rig + empty-painting inpaint + state machine</h2><img class="hero" src="versions/2026-12-03_v11-3d-and-state-machine/thumb.gif" alt="Route: v11 TripoSR 3D + rig + empty-painting inpaint + state machine" loading="lazy">
+<p><b>What:</b> High-resolution public-domain scan, LaMa &quot;empty painting&quot;, TripoSR image-to-3D re-run in A-pose, 21-bone rig, TD state machine LIVE → OMEN → UNSTABLE (digital rain) → EMPTY → slow restore.</p><p><b>Outcome:</b> TripoSR face too blurry and relief-like. The state machine sat on the rejected 2D head.</p>
+<div class="files"><a href="versions/2026-12-03_v11-3d-and-state-machine/rig_test.mp4" target="_blank">rig_test.mp4</a><a href="versions/2026-12-03_v11-3d-and-state-machine/triposr_turntable.mp4" target="_blank">triposr_turntable.mp4</a><a href="versions/2026-12-03_v11-3d-and-state-machine/lama_inpaint_compare.jpg" target="_blank">lama_inpaint_compare.jpg</a><a href="versions/2026-12-03_v11-3d-and-state-machine/state_machine_sheet.jpg" target="_blank">state_machine_sheet.jpg</a><a href="versions/2026-12-03_v11-3d-and-state-machine/triposr_apose_4view.jpg" target="_blank">triposr_apose_4view.jpg</a></div>
+<a class="more" href="https://github.com/Rextsai0728/mona-portrait-iterations/blob/main/versions/2026-12-03_v11-3d-and-state-machine/notes.md">Full notes →</a>
+</article>
+<article class="card mid">
+<div class="meta"><span class="wk">W50</span> <span class="dt">Dec 9–10</span> <span class="st">backup</span></div>
+<h2>Route: v12 Tripo 3D model + painting projection</h2><img class="hero" src="versions/2026-12-09_v12-tripo-3d-model/thumb.gif" alt="Route: v12 Tripo 3D model + painting projection" loading="lazy">
+<p><b>What:</b> Commercial Tripo model, cleaned in Blender (weld UV seams 69k → 43k vertices, fix the &quot;Janus&quot; back of the head), painting projected, 45° turn checked, idle slice pre-rendered.</p><p><b>Outcome:</b> One frontal painting has no information for the side of the head, so there are stretched stripes and a blurry face.</p>
+<div class="files"><a href="versions/2026-12-09_v12-tripo-3d-model/blender_idle_slice.mp4" target="_blank">blender_idle_slice.mp4</a><a href="versions/2026-12-09_v12-tripo-3d-model/projected_turn45.jpg" target="_blank">projected_turn45.jpg</a><a href="versions/2026-12-09_v12-tripo-3d-model/tripo_fixed_4view.jpg" target="_blank">tripo_fixed_4view.jpg</a></div>
+<a class="more" href="https://github.com/Rextsai0728/mona-portrait-iterations/blob/main/versions/2026-12-09_v12-tripo-3d-model/notes.md">Full notes →</a>
+</article>
+<article class="card mid">
+<div class="meta"><span class="wk">W50</span> <span class="dt">Dec 10</span> <span class="st">backup</span></div>
+<h2>Route: AI-generated &quot;eruption&quot; video for UNSTABLE</h2><img class="hero" src="versions/2026-12-10_ai-video-eruption/thumb.gif" alt="Route: AI-generated &quot;eruption&quot; video for UNSTABLE" loading="lazy">
+<p><b>What:</b> A generated clip, &quot;Mona Lisa escaping a digital frame&quot;, cut to 13 s with a mask (HAP + all-intra H.264) so TD can layer digital rain through it at 60 FPS.</p><p><b>Outcome:</b> A fixed film, not interaction. The core of the piece is that her face follows yours.</p>
+<div class="files"><a href="versions/2026-12-10_ai-video-eruption/eruption_preview.mp4" target="_blank">eruption_preview.mp4</a></div>
+<a class="more" href="https://github.com/Rextsai0728/mona-portrait-iterations/blob/main/versions/2026-12-10_ai-video-eruption/notes.md">Full notes →</a>
+</article>
+<article class="card rej">
+<div class="meta"><span class="wk">W51</span> <span class="dt">Dec 17</span> <span class="st">rejected (Dec 19)</span></div>
+<h2>v5 Node version + state machine with median dwell time</h2><img class="hero" src="versions/2026-12-17_v2-state-machine-rejected/thumb.gif" alt="v5 Node version + state machine with median dwell time" loading="lazy">
+<p><b>What:</b> LIVE → OMEN → UNSTABLE (digital rain) → EMPTY. UNSTABLE starts at the median dwell time from the anonymous visitor log (clamped 12–30 s). All states pass the automated test at TD 60 FPS.</p><p><b>Outcome:</b> &quot;Never 2D stretching (giraffe neck).&quot; In motion the live head was stretched out of the body. VRAM 3.8–3.9 GB with background apps, over budget.</p>
+<div class="files"><a href="versions/2026-12-17_v2-state-machine-rejected/states_live_unstable_empty.mp4" target="_blank">states_live_unstable_empty.mp4</a><a href="versions/2026-12-17_v2-state-machine-rejected/a_live_start_LIVE.jpg" target="_blank">a_live_start_LIVE.jpg</a><a href="versions/2026-12-17_v2-state-machine-rejected/b_live_8s_LIVE.jpg" target="_blank">b_live_8s_LIVE.jpg</a><a href="versions/2026-12-17_v2-state-machine-rejected/c_omen_13s_LIVE.jpg" target="_blank">c_omen_13s_LIVE.jpg</a><a href="versions/2026-12-17_v2-state-machine-rejected/d_unstable_4s_UNSTABLE.jpg" target="_blank">d_unstable_4s_UNSTABLE.jpg</a><a href="versions/2026-12-17_v2-state-machine-rejected/e_unstable_11s_UNSTABLE.jpg" target="_blank">e_unstable_11s_UNSTABLE.jpg</a><a href="versions/2026-12-17_v2-state-machine-rejected/f_empty_EMPTY_WAIT.jpg" target="_blank">f_empty_EMPTY_WAIT.jpg</a><a href="versions/2026-12-17_v2-state-machine-rejected/g_late_EMPTY_WAIT.jpg" target="_blank">g_late_EMPTY_WAIT.jpg</a></div>
+<a class="more" href="https://github.com/Rextsai0728/mona-portrait-iterations/blob/main/versions/2026-12-17_v2-state-machine-rejected/notes.md">Full notes →</a>
+</article>
+<article class="card mid">
+<div class="meta"><span class="wk">W51</span> <span class="dt">Dec 17</span> <span class="st">paused</span></div>
+<h2>Route: AI-video keyframe chaining (K0–K8)</h2><img class="hero" src="versions/2026-12-17_ai-keyframe-plan/thumb.jpg" alt="Route: AI-video keyframe chaining (K0–K8)" loading="lazy">
+<p><b>What:</b> Plan: generate keyframes (lean out, grab the frame, empty painting), chain them with first/last-frame video generation, assemble idle/unstable loops with masks for TD. Built the master composition K0 and an automatic keyframe checker.</p><p><b>Outcome:</b> The author wanted the live, face-following TD piece, not pre-made footage.</p>
+<div class="files"><a href="versions/2026-12-17_ai-keyframe-plan/K0_frame_composition.jpg" target="_blank">K0_frame_composition.jpg</a><a href="versions/2026-12-17_ai-keyframe-plan/K0_vs_empty.jpg" target="_blank">K0_vs_empty.jpg</a></div>
+<a class="more" href="https://github.com/Rextsai0728/mona-portrait-iterations/blob/main/versions/2026-12-17_ai-keyframe-plan/notes.md">Full notes →</a>
+</article>
+<article class="card rej">
+<div class="meta"><span class="wk">W51</span> <span class="dt">Dec 19</span> <span class="st">rejected (backup)</span></div>
+<h2>Route: v13 web version (browser)</h2><img class="hero" src="versions/2026-12-19_web-version-v13/thumb.jpg" alt="Route: v13 web version (browser)" loading="lazy">
+<p><b>What:</b> Browser version (MediaPipe JS) for a laptop without a GPU, with the state flow, Chinese voice and subtitles. Live at rextsai0728.github.io/mona-frame.</p><p><b>Outcome:</b> &quot;Not what I want.&quot; It can only swap prepared images; it cannot re-render her face live.</p>
+<div class="files"><a href="versions/2026-12-19_web-version-v13/flow_6_frames.jpg" target="_blank">flow_6_frames.jpg</a><a href="versions/2026-12-19_web-version-v13/subtitles.jpg" target="_blank">subtitles.jpg</a></div>
+<a class="more" href="https://github.com/Rextsai0728/mona-portrait-iterations/blob/main/versions/2026-12-19_web-version-v13/notes.md">Full notes →</a>
+</article>
+<article class="card kept">
+<div class="meta"><span class="wk">W51</span> <span class="dt">Dec 19</span> <span class="st">kept → base</span></div>
+<h2>v6 Standalone v3: the neck fix</h2><img class="hero" src="versions/2026-12-19_v3-standalone-neck-fix/thumb.gif" alt="v6 Standalone v3: the neck fix" loading="lazy">
+<p><b>What:</b> Found the real cause of the &quot;stretched head&quot;: a 16 px hard line in our background separation, not the AI. Replaced it with a smoothstep neck gradient and a lean build (portrait only, 1280×800). Yaw ±45°, roll ±38°.</p><p><b>Outcome:</b> Kept. Remaining issues: side hair clipped on big turns, neck slightly long at 38° tilt.</p>
+<div class="files"><a href="versions/2026-12-19_v3-standalone-neck-fix/engine_test_24s.mp4" target="_blank">engine_test_24s.mp4</a><a href="versions/2026-12-19_v3-standalone-neck-fix/hair_turn_compare.jpg" target="_blank">hair_turn_compare.jpg</a><a href="versions/2026-12-19_v3-standalone-neck-fix/mask_before_after.jpg" target="_blank">mask_before_after.jpg</a><a href="versions/2026-12-19_v3-standalone-neck-fix/six_poses.jpg" target="_blank">six_poses.jpg</a></div>
+<a class="more" href="https://github.com/Rextsai0728/mona-portrait-iterations/blob/main/versions/2026-12-19_v3-standalone-neck-fix/notes.md">Full notes →</a>
+</article>
+<article class="card kept">
+<div class="meta"><span class="wk">W51</span> <span class="dt">Dec 19, 17:30</span> <span class="st">current base</span></div>
+<h2>v7 BASELINE: live Mona Lisa in TouchDesigner</h2><img class="hero" src="versions/2026-12-19_baseline/thumb.jpg" alt="v7 BASELINE: live Mona Lisa in TouchDesigner" loading="lazy">
+<p><b>What:</b> v3 + camera fix: the AI engine reads OBS Virtual Camera directly (by device name, with fallback to the real webcam if the picture freezes for 8 s), mirrored, gaze correction (camera sits above the screen). The author confirmed on real hardware: she follows, and the mouth (with teeth) works.</p><p><b>Outcome:</b> This is the base. Every future change starts from a copy of it.</p>
+<div class="files"><a href="versions/2026-12-19_baseline/mouth_closed_vs_open.jpg" target="_blank">mouth_closed_vs_open.jpg</a><a href="versions/2026-12-19_baseline/next_hairneck_01.jpg" target="_blank">next_hairneck_01.jpg</a><a href="versions/2026-12-19_baseline/next_hairneck_03.jpg" target="_blank">next_hairneck_03.jpg</a></div>
+<a class="more" href="https://github.com/Rextsai0728/mona-portrait-iterations/blob/main/versions/2026-12-19_baseline/notes.md">Full notes →</a>
+</article>
+</main>
+<footer>No real person's face is shown: test clips of the author drove the AI, but only the Mona Lisa output is published. Painting: Leonardo da Vinci, public domain.</footer>
+</body>
+</html>
