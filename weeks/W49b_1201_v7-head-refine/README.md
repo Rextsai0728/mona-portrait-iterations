@@ -41,3 +41,5 @@
 
 
 > 隱私：所有畫面只保留蒙娜麗莎輸出，驅動者（真人）畫面一律裁掉。
+
+> 這一版的 .toe 內建 [TouchDesigner/TDMCPSkills](https://github.com/TouchDesigner/TDMCPSkills)（TD MCP）外掛，為尊重原作者不在此重新散布；請到原 repo 取得。
