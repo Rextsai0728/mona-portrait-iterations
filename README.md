@@ -1,93 +1,84 @@
-# Mona Portrait: Iterations of an AI-driven interactive Mona Lisa (TouchDesigner + LivePortrait)
+# 《框界視域》蒙娜麗莎互動肖像｜迭代紀錄
 
-**Gallery view (GIFs and clips):** https://rextsai0728.github.io/mona-portrait-iterations/
+> 作者：蔡宗和（東海大學 應用數學系）　紀錄期間：2026/11/17 – 2026/12/19　整理：2026/12/20
 
-> You stand in front of a projected Mona Lisa. She turns her head, blinks, opens her mouth and smiles **with your face**, live, at 60 FPS.
-> When nobody is there, she is lonely. If you stay too long, she starts to lose control.
+## 作品簡介
 
-This repository documents how the piece got from a crude paper puppet (Nov 29, 2026) to the current baseline (Dec 19, 2026). It covers **17 steps in about 4 weeks**, including the routes that were rejected and why. The piece is part of the student exhibition **《框界視域》 *Framed Perception*** (Tunghai University, Taiwan) by **Tsai Tsung-Ho (蔡宗和)**, a first-year Applied Mathematics student.
+觀眾站到投影前，蒙娜麗莎會用 AI 依照觀眾的表情與轉頭「重畫」自己：觀眾眨眼她眨眼、觀眾笑她也笑。沒有人的時候她孤獨地左顧右盼；有人看太久，她會被數位雨侵蝕而失控，人走後再慢慢修復回油畫。這是展覽《框界視域：即時手勢與演算法生成互動展》中的一件作品，想談的是「畫框」與「被機器拿走的臉」。下面是從最粗糙的紙偶版，一路到 12/19 定為基底版的完整過程，包含被否決的路線。
 
-Each step has its own folder in `versions/YYYY-MM-DD_name/` with media, a `notes.md` (what / why / what I learned) and, where small enough, the code or `.toe`.
+## 迭代時間軸
 
-## Timeline
+★＝那一週的代表版本。週次為 ISO 週（週一到週日）。點版本名可看細節、截圖、短片和該版的 TouchDesigner 檔。
 
-| Week | Date | Version | Preview | What was done | Kept / rejected and why |
+| 週次 | 日期 | 版本 | 做法（一句話） | 結果與原因 | 縮圖 |
 |---|---|---|---|---|---|
-| W45–W47 | Nov 6–23 | [Prelude: camera portraits (p5.js → TouchDesigner)](versions/2026-11-06_prelude-matrix-text-portrait/notes.md) | *(no media)* | Camera-driven portrait sketches (digital-rain body, FaceMesh ripples) ported to TouchDesigner. This is the start of the exhibition. | **context**: Not the Mona Lisa yet. It introduced "face drives image" and the digital-rain look. |
-| W48 | Nov 29 | [v0 Paper-puppet Mona (MediaPipe, no AI)](versions/2026-11-29_paper-puppet-mediapipe/notes.md) | <img src="versions/2026-11-29_paper-puppet-mediapipe/source_portrait.jpg" width="160"> | MediaPipe face values drive a 2D cut-out warp: blink, mouth, tilt, lean. 60 FPS. The camera goes through OBS Virtual Camera from day one. | **rejected**: Looked like a cut-out, and it cannot invent pixels (teeth, the side of the face). On the Dec 19 re-test it showed nothing. |
-| W48 | Nov 29 | [v0.5 First LivePortrait hook-up](versions/2026-11-29_first-liveportrait-hookup/notes.md) | *(no media)* | Installed FasterLivePortrait (TensorRT) on a 4 GB RTX 3050 and screen-grabbed its window into TouchDesigner as an "AI" option. | **superseded**: A screen grab is fragile. It showed the AI must be a separate engine with a real interface (built Dec 2 as OSC + Spout). |
-| W49 | Nov 30 | [v1 Layered body + AI head (class Work #7)](versions/2026-11-30_work7-avatar-layered-head/notes.md) | <img src="versions/2026-11-30_work7-avatar-layered-head/thumb.gif" width="160"> | The painting is split into a body layer, a background plate and an AI-animated head composited over Spout. It is one scene of a gesture-switching class project. | **intermediate**: A dark seam at the neck, and weaker motion than the official demo. |
-| W49 | Dec 1 | [v2 Head refinement, the author's "first success"](versions/2026-12-01_work7-v7-head-refinement/notes.md) | <img src="versions/2026-12-01_work7-v7-head-refinement/thumb.gif" width="160"> | Head-pose fixes (eyebrow read as pitch, face-length estimate, recenter/calibrate), background separation 100 → 7 ms, post-processing checked against official FLP. AI about 8 FPS / TD 60. | **kept (reference)**: On Dec 19 the author picked this as the first version that behaved the way he meant. The final base returns to this feel. |
-| W49 | Dec 1 | [v3 LivePortrait Interactive Portrait v1 (standalone)](versions/2026-12-01_lp-v1-standalone/notes.md) | <img src="versions/2026-12-01_lp-v1-standalone/thumb.gif" width="160"> | Its own toe: auto-start, status text, frozen-camera warning. 12 parameter sweeps (filters, mouth gamma, expression gain) on recorded clips. | **rejected**: The frame zoomed and bounced with the viewer. New rule: the frame never moves. |
-| W49 | Dec 2–4 | [v4 Node version: AI engine + TD nodes, 23 effects, gallery](versions/2026-12-02_v2-node-based-fx-gallery/notes.md) | <img src="versions/2026-12-02_v2-node-based-fx-gallery/thumb.gif" width="160"> | New architecture: the Python engine does only AI and sends OSC + Spout; motion in CHOPs, compositing in TOPs. 23 framing effects, portrait gallery, blink fix, red/blue (BGR) bug fixed upstream, 2-hour soak test. | **rejected (Dec 19)**: 2D warping stretched the head on large moves ("giraffe neck"). Effects were more than the piece needed. The interface was kept. |
-| W49 | Dec 3 | [Rejected: 2D "pop-out" head (lonely idle)](versions/2026-12-03_popout-2d-head-rejected/notes.md) | <img src="versions/2026-12-03_popout-2d-head-rejected/thumb.gif" width="160"> | When nobody watches she is "lonely": the head is masked and moved above the frame with a shadow and a scripted attract loop. GPU about 2 ms. | **rejected**: A flat cut-out moving out of the frame reads as a stretched neck or a sticker, not a 3D person. |
-| W49 | Dec 3 | [Route: Blender pre-rendered "lonely" / "unstable" clips](versions/2026-12-03_v9-blender-popout-clips/notes.md) | <img src="versions/2026-12-03_v9-blender-popout-clips/thumb.gif" width="160"> | Blender renders 1280×800 clips of the painting on a wall. TD plays them when nobody is present. This follows the rule "heavy effects are pre-rendered, TD only plays them". | **backup**: Still based on stretching the 2D painting, and the switch between live AI and clip was visible. |
-| W49 | Dec 3–4 | [Route: v11 TripoSR 3D + rig + empty-painting inpaint + state machine](versions/2026-12-03_v11-3d-and-state-machine/notes.md) | <img src="versions/2026-12-03_v11-3d-and-state-machine/thumb.gif" width="160"> | High-resolution public-domain scan, LaMa "empty painting", TripoSR image-to-3D re-run in A-pose, 21-bone rig, TD state machine LIVE → OMEN → UNSTABLE (digital rain) → EMPTY → slow restore. | **partly kept (ideas)**: TripoSR face too blurry and relief-like. The state machine sat on the rejected 2D head. |
-| W50 | Dec 9–10 | [Route: v12 Tripo 3D model + painting projection](versions/2026-12-09_v12-tripo-3d-model/notes.md) | <img src="versions/2026-12-09_v12-tripo-3d-model/thumb.gif" width="160"> | Commercial Tripo model, cleaned in Blender (weld UV seams 69k → 43k vertices, fix the "Janus" back of the head), painting projected, 45° turn checked, idle slice pre-rendered. | **backup**: One frontal painting has no information for the side of the head, so there are stretched stripes and a blurry face. |
-| W50 | Dec 10 | [Route: AI-generated "eruption" video for UNSTABLE](versions/2026-12-10_ai-video-eruption/notes.md) | <img src="versions/2026-12-10_ai-video-eruption/thumb.gif" width="160"> | A generated clip, "Mona Lisa escaping a digital frame", cut to 13 s with a mask (HAP + all-intra H.264) so TD can layer digital rain through it at 60 FPS. | **backup**: A fixed film, not interaction. The core of the piece is that her face follows yours. |
-| W51 | Dec 17 | [v5 Node version + state machine with median dwell time](versions/2026-12-17_v2-state-machine-rejected/notes.md) | <img src="versions/2026-12-17_v2-state-machine-rejected/thumb.gif" width="160"> | LIVE → OMEN → UNSTABLE (digital rain) → EMPTY. UNSTABLE starts at the median dwell time from the anonymous visitor log (clamped 12–30 s). All states pass the automated test at TD 60 FPS. | **rejected (Dec 19)**: "Never 2D stretching (giraffe neck)." In motion the live head was stretched out of the body. VRAM 3.8–3.9 GB with background apps, over budget. |
-| W51 | Dec 17 | [Route: AI-video keyframe chaining (K0–K8)](versions/2026-12-17_ai-keyframe-plan/notes.md) | <img src="versions/2026-12-17_ai-keyframe-plan/thumb.jpg" width="160"> | Plan: generate keyframes (lean out, grab the frame, empty painting), chain them with first/last-frame video generation, assemble idle/unstable loops with masks for TD. Built the master composition K0 and an automatic keyframe checker. | **paused**: The author wanted the live, face-following TD piece, not pre-made footage. |
-| W51 | Dec 19 | [Route: v13 web version (browser)](versions/2026-12-19_web-version-v13/notes.md) | <img src="versions/2026-12-19_web-version-v13/thumb.jpg" width="160"> | Browser version (MediaPipe JS) for a laptop without a GPU, with the state flow, Chinese voice and subtitles. Live at rextsai0728.github.io/mona-frame. | **rejected (backup)**: "Not what I want." It can only swap prepared images; it cannot re-render her face live. |
-| W51 | Dec 19 | [v6 Standalone v3: the neck fix](versions/2026-12-19_v3-standalone-neck-fix/notes.md) | <img src="versions/2026-12-19_v3-standalone-neck-fix/thumb.gif" width="160"> | Found the real cause of the "stretched head": a 16 px hard line in our background separation, not the AI. Replaced it with a smoothstep neck gradient and a lean build (portrait only, 1280×800). Yaw ±45°, roll ±38°. | **kept → base**: Kept. Remaining issues: side hair clipped on big turns, neck slightly long at 38° tilt. |
-| W51 | Dec 19, 17:30 | [v7 BASELINE: live Mona Lisa in TouchDesigner](versions/2026-12-19_baseline/notes.md) | <img src="versions/2026-12-19_baseline/thumb.jpg" width="160"> | v3 + camera fix: the AI engine reads OBS Virtual Camera directly (by device name, with fallback to the real webcam if the picture freezes for 8 s), mirrored, gaze correction (camera sits above the screen). The author confirmed on real hardware: she follows, and the mouth (with teeth) works. | **current base**: This is the base. Every future change starts from a copy of it. |
+| W47 | 11/17–11/23 | [前導：矩陣「數位雨」特效](weeks/W47_1117_matrix-rain/) | 把 p5.js 作品（FaceMesh＋矩陣雨）移植到 TouchDesigner，做成可教學的矩陣特效套件。 | **保留（當模組）**：這時還沒有蒙娜麗莎；但這套數位雨後來變成「肖像失控被數位雨侵蝕」的視覺。 | （只有文字/toe） |
+| W48 | 11/29 | [第一版蒙娜麗莎：MediaPipe「紙偶」](weeks/W48a_1129_paper-puppet/) | MediaPipe 讀觀眾的臉 → 把蒙娜麗莎圖片切成「紙偶」跟著歪頭、眨眼、張嘴、靠近變大。 | **否決**：沒有 AI 重畫，看起來是剪紙在晃；12/19 重測時「跑出來沒東西」（MediaPipe 與鏡頭搶用）。 | （只有文字/toe） |
+| W48 | 11/29 | [轉向：第一次接上 AI（FasterLivePortrait）](weeks/W48b_1129_flp-first/) | 在本機裝 FasterLivePortrait（TensorRT），讓 AI 依照觀眾表情「重畫」肖像，再用螢幕擷取送進 TD。 | **保留（方向）**：AI 重畫的表情遠比紙偶自然，從此主線改成 LivePortrait。 | （只有文字/toe） |
+| W49 | 11/30 | [AI 肖像放進「作品七」替身場景＋離線品質測試](weeks/W49a_1130_work7-avatar/) | 把 AI 頭像透過 Spout 傳進 TD，疊在分層身體上；同時用官方範例影片離線測試 AI 的表情品質。 | **過渡**：能動了，但脖子有暗縫、頭和身體是兩張圖拼的。 | <img src="assets/thumbs/W49a_1130_work7-avatar.jpg" height="90"> |
+| W49 | 12/01 | [★ 作品七 v7「頭部精修」（使用者選定的最初成功版）](weeks/W49b_1201_v7-head-refine/) | 自己寫 flp_head / flp_expr / flp_bgsep 三個模組：修挑眉被誤判成抬頭、嘴型曲線、背景分離加速 7 倍。 | **保留**：第一次「跟著我的臉、頭沒被拉長」，12/19 回頭比較時被選為最初成功版。 | <img src="assets/thumbs/W49b_1201_v7-head-refine.jpg" height="90"> |
+| W49 | 12/01 | [LivePortrait 互動肖像 v1（獨立作品）](weeks/W49c_1201_lp-v1-standalone/) | 把肖像從作品七拆出來變成獨立作品：畫框＋狀態字＋鏡頭凍住警告，TD 58 FPS / AI 8 FPS。 | **否決**：畫框會彈跳、放大縮小（像鏡頭推近），不是想要的「一幅安靜的畫」。 | <img src="assets/thumbs/W49c_1201_lp-v1-standalone.jpg" height="90"> |
+| W49 | 12/02–12/03 | [v2「節點版」＋23 種特效＋2D 探頭破框](weeks/W49d_1203_v2-nodes/) | Python 只做 AI，其他全部改成 TD 節點（motion CHOP、compose TOP、畫廊、特效切換）；加「沒人時頭探出畫框」。 | **否決（破框）**：探頭是把 2D 頭部往上拉 → 變成「伸頭／長頸鹿脖子」，不是 3D 立體。 | <img src="assets/thumbs/W49d_1203_v2-nodes.jpg" height="90"> |
+| W49 | 12/04 | [v11 狀態機：互動 → 預兆 → 失控數位雨 → 空畫](weeks/W49e_1204_v11-state-machine/) | 依本人訪談寫狀態機：孤獨待機（左顧右盼）、有人互動、停留超過中位數時間就被數位雨侵蝕、人走後慢慢修復。 | **過渡（敘事保留、畫面否決）**：敘事被保留；但互動狀態仍是 2D 變形的頭（12/19 試用時判定「伸頭」）。 | <img src="assets/thumbs/W49e_1204_v11-state-machine.jpg" height="90"> |
+| W50 | 12/09–12/10 | [3D 路線：Tripo 建模＋綁骨＋原畫投影](weeks/W50a_1209_tripo-3d/) | 用 Tripo AI 從正面圖生成蒙娜麗莎上半身 3D 模型 → Blender 修後腦、綁骨架、把原畫投影上去轉頭 45°。 | **備案**：轉頭時側面貼圖拉條紋、臉變糊；品質不到展覽標準，而且要預渲染、不能即時跟臉。 | <img src="assets/thumbs/W50a_1209_tripo-3d.jpg" height="90"> |
+| W50 | 12/10 | [AI 影片路線：失控「爆發」13 秒](weeks/W50b_1210_ai-video-eruption/) | 用 AI 影片模型生成蒙娜麗莎爆發成數位雨的片段，再去背、做遮罩給 TD 疊字雨。 | **備案**：很有衝擊力，但是固定影片、不能跟觀眾互動，人物也會變形走樣。 | <img src="assets/thumbs/W50b_1210_ai-video-eruption.jpg" height="90"> |
+| W51 | 12/17 | [v2 節點版定稿嘗試＋AI 關鍵格](weeks/W51a_1217_v2-median-keyframes/) | v2 節點版加上中位數失控、畫框構圖 K0；另外試用 AI 生關鍵格 K1–K8 → 首尾格接成影片。 | **否決**：本人確認：頭仍是 2D 拉伸（長頸鹿脖子），不是要的 3D 立體；關鍵格影片又不能互動。 | <img src="assets/thumbs/W51a_1217_v2-median-keyframes.jpg" height="90"> |
+| W51 | 12/19 上午 | [網頁版（讓老師的 Mac 也能開）](weeks/W51b_1219_web-version/) | 用瀏覽器 + MediaPipe 做簡化版，加中文語音與字幕，放在 GitHub Pages。 | **否決（留作備案）**：本人看了說「跟我要的不一樣」：少了 AI 重畫的質感 → 改回 TouchDesigner。 | <img src="assets/thumbs/W51b_1219_web-version.jpg" height="90"> |
+| W51 | 12/19 下午 | [★ 現行基底版：獨立蒙娜麗莎 LivePortrait（v3 → 基底版）](weeks/W51c_1219_base-v3/) | 找到「伸頭」真因並修掉（脖子漸層太短＋背景一刀切），砍掉畫廊/特效/破框只留肖像；AI 直接讀 OBS 虛擬攝影機。 | **保留（基底）**：12/19 17:30 本人真機確認：會動、脖子沒有硬線、嘴巴能張能笑、眼神對。之後所有修改都從這版開副本。 | <img src="assets/thumbs/W51c_1219_base-v3.jpg" height="90"> |
 
-**Hard rules that came out of these iterations** (each one cost a rejected version):
-1. **No 2D stretching of the head** ("giraffe neck"). Turns must look like 3D, ±45° or more.
-2. **The frame never bounces or zooms.**
-3. **The camera always goes through OBS Virtual Camera**, selected by device name, never by index.
-4. **Heavy effects are pre-rendered** (Blender / video). TouchDesigner only plays them and adds the interaction.
+### 一眼看懂的轉折
 
-## Current architecture (baseline, Dec 19)
+1. **紙偶 → AI 重畫**（11/29）：MediaPipe 紙偶太像剪紙 → 改用 FasterLivePortrait 讓 AI 重畫表情。
+2. **一支大 Python → AI 與 TouchDesigner 分工**（12/02）：Python 只做 AI，動作平滑、合成、狀態機都改成 TD 節點，方便調整和教學。
+3. **「探頭破框」三條路都失敗**（12/03 2D 破框、12/09 Tripo 3D、12/10 / 12/17 AI 影片）：2D 會伸頭、3D 品質不夠、影片不能互動。
+4. **網頁版**（12/19 上午）：能在任何電腦跑，但失去油畫質感 → 否決。
+5. **找到根本原因**（12/19 下午）：「伸頭」其實是脖子遮罩漸層只有 16 px、背景一刀切；「不會動」是 TD 讀 OBS 虛擬攝影機會凍住。修好後得到現在的基底版。
+
+## 目前基底版架構（12/19）
 
 ```mermaid
 flowchart LR
-  CAM[USB webcam] --> OBS[OBS Studio<br/>Virtual Camera]
-  OBS -->|DirectShow, by device name<br/>fallback to webcam if frozen 8 s| ENG
-  subgraph ENG["AI engine (lp_engine.py, separate Python process)"]
-    MP[MediaPipe FaceMesh<br/>pose, blink, mouth] --> FLP[FasterLivePortrait<br/>TensorRT, ~8 FPS]
-    FLP --> BG[bgsep: soft neck gradient<br/>+ clean background]
+  CAM[筆電鏡頭] --> OBS[OBS 虛擬攝影機]
+  OBS -->|OpenCV 依名稱讀取<br>讀不到 8 秒自動換實體鏡頭| ENG
+  subgraph ENG[AI 引擎 lp_engine.py（Python）]
+    MP[MediaPipe 臉部特徵<br>眨眼 / 嘴 / 頭的角度] --> FLP[FasterLivePortrait<br>TensorRT，約 8 FPS]
+    FLP --> BG[flp_bgsep 背景分離<br>脖子 smoothstep 漸層]
   end
-  ENG -->|OSC 7020: face values| MOT[TouchDesigner<br/>motion CHOP: smoothing, gaze]
-  MOT -->|OSC 7021: control| ENG
-  ENG -->|Spout: RGBA frames| CMP[TouchDesigner<br/>compose TOP]
-  MOT --> CMP
-  CMP --> OUT[1280×800 @ 60 FPS<br/>Epson projector]
-  CMP --> LAP[laptop preview<br/>+ status / warnings]
-  ENG --> LOG[(anonymous visitor log<br/>dwell-time median)]
+  ENG -->|OSC 7020：頭/眼/嘴數值| TD
+  TD -->|OSC 7021：控制參數| ENG
+  ENG -->|Spout：AI 畫面| TD
+  subgraph TD[TouchDesigner 60 FPS]
+    MO[motion CHOP<br>平滑、校正、待機動作] --> CO[compose TOP<br>貼回原畫、補背景]
+  end
+  TD --> OUT[1280×800 投影<br>Epson CO-W01]
+  TD --> LAP[筆電畫面<br>狀態字 / 警告只在這裡]
 ```
 
-## Technical constraints
-- **GPU:** NVIDIA RTX 3050 Laptop with **4 GB VRAM**. This is the main limit. The AI engine plus TD must stay under about 3.6 GB, and background apps (browsers, chat apps) can take 1.5–2 GB, so they are closed at the venue.
-- **TouchDesigner Non-Commercial (2025.33230):** any TOP is at most **1280 px** on its longest side. The projector is a native 1280×800, so the output is built at 1280×800 directly.
-- **Budget:** TD output 60 FPS (anything under 30 fails); TD effects + compositing ≤ 8 ms GPU per frame; LivePortrait about 8–9 FPS at best on this card; only one MediaPipe instance (inside the engine); real-time 3D ≤ 50k faces, no shadows.
-- **Exhibition:** 6 hours a day for 2 weeks, so it must run 6 hours without crashes or memory leaks.
+- 硬體：ASUS 筆電、RTX 3050 Laptop（VRAM 只有 4 GB）→ 所有效果都要先算 VRAM（全部 < 3.6 GB）。
+- TouchDesigner 非商業版解析度上限 1280 → 輸出直接做投影機原生 1280×800。
+- 程式碼：[`code/`](code/)（只放基底版用到的程式，不含 AI 模型）。
 
-## Next steps
-1. **Voice interaction plug-in.** Talk to her, with a separate process and its own GPU/CPU budget, so the portrait never drops frames.
-2. **Plug-in "hub" architecture.** The baseline stays frozen. Features (voice, hair/neck fix, lonely idle, digital-rain "unstable" state) become plug-ins that can be switched on and off and tested on their own.
-3. **6-hour stability test** at venue settings (power plan, GPU temperature, VRAM, FPS logging).
-4. Hair/neck refinement (side hair on big turns, neck pivot on tilts) is already in testing. See `versions/2026-12-19_baseline/`.
+## 下一步
 
-## Credits and notes
-- Painting: Leonardo da Vinci, *Mona Lisa* (public domain). The high-resolution source is the C2RMF scan via Wikimedia Commons.
-- AI: [LivePortrait](https://github.com/KwaiVGI/LivePortrait) via [FasterLivePortrait](https://github.com/warmshao/FasterLivePortrait); MediaPipe; Blender; Tripo / TripoSR; LaMa.
-- Built by the author with AI coding assistants (Claude Code locally; Claude and Gemini web for reviews and asset generation). Every result was verified on the local GPU.
-- **Privacy:** no real person's face is published. Test clips of the author were used to drive the AI, but only the Mona Lisa output is shown, and driver panels are cropped out. No model weights, keys or personal data are included.
-- Some `.toe` files are not included because they embed a third-party plug-in. The build scripts in `code/` recreate them. Missing videos are listed in [`RECORDING_TODO.md`](RECORDING_TODO.md).
+- **語音互動**：觀眾可以和蒙娜麗莎對話（Gemini / ChatGPT API ＋中文語音），網頁版的 edge-tts 語音字幕可以沿用。
+- **頭髮背景板**：大轉頭時側邊頭髮被切掉、歪頭 38° 脖子略長 → 已做離線修正提案（見 W51c 的比較圖），要真機驗證。
+- **展場穩定**：每天約 6 小時、連續 2 週 → 6 小時不當機不漏記憶體的壓力測試、開機順序 SOP、匿名觀眾紀錄算停留中位數。
+- 把「孤獨 → 互動 → 失控 → 修復」的敘事（W49e）接回基底版，但不再用 2D 拉伸。
 
----
+## 這個 repo 怎麼整理的
 
-## 繁體中文摘要（給本地老師）
+- `weeks/WXX_日期_名稱/`：每一版一個資料夾（README、截圖、短片、該版 .toe）。
+- `versions/`：12/19 先整理的英文版逐步紀錄（17 步，含更多測試短片與當時的程式片段）；每個 week 頁面底下都有連結。英文圖庫頁：[gallery_en.html](gallery_en.html)。
+- `tools_rec/`：重錄短片的腳本（`record_all.ps1`：無頭 TouchDesigner＋測試影片，只存 OUT 畫面）。
+- 影像隱私：只保留蒙娜麗莎輸出；所有真人驅動畫面都已裁掉。短片輸入使用作者事先錄好的測試影片，畫面上看不到。
+- 沒放的東西：AI 模型、Python venv、Blender .blend（17 MB 以上）、原始大影片、任何金鑰。
+- 網頁版是另一個 repo：[Rextsai0728/mona-frame](https://github.com/Rextsai0728/mona-frame)（備案）。
 
-**作品一句話：** 觀眾站在投影的蒙娜麗莎前，她會即時用「你的臉」轉頭、眨眼、張嘴、微笑（TouchDesigner 60 FPS＋LivePortrait AI）；沒人時她孤單地左顧右盼，你停留太久她就開始「失控」被數位雨侵蝕。
-
-**迭代脈絡（11/29 → 12/19，共 17 步）：**
-- **11/29** 紙偶版（MediaPipe 規則變形，順但像剪紙）→ 第一次接上 LivePortrait（擷取視窗，不穩）
-- **11/30–12/01** 身體分層＋AI 頭 → 作品七 v7 頭部精修（**作者認定的「最初成功版」**）→ v1 獨立版（否決：畫框彈跳縮放）
-- **12/02–12/04** v2 節點版：Python 只做 AI、其餘 TD 節點；23 種特效、畫廊、2 小時壓測（否決：大動作時 2D 伸頭）
-- **12/03–12/17** 破框探頭路線：2D 探頭（否決：像貼紙）、Blender 預渲染、TripoSR/Tripo 3D 建模與投影（側臉沒資訊會拉條紋）、AI 生成影片與關鍵格（是影片不是互動）、狀態機＋觀眾停留「中位數」觸發失控（否決：長頸鹿脖子）
-- **12/19** 網頁版（否決：不能即時重畫臉）→ **找到伸頭真因＝背景分離的 16px 硬線**，改柔和漸層 → **基底版**：AI 直接用名稱讀 OBS 虛擬攝影機、凍住自動切換、眼神修正、張嘴有牙齒，作者真機確認。
-
-**硬性規則：** 不要 2D 拉伸頭部、畫框不彈跳縮放、鏡頭一律走 OBS 虛擬攝影機、重效果先預渲染。
-**限制：** RTX 3050 筆電 4 GB VRAM、TouchDesigner 非商業版最長邊 1280（投影 1280×800）、展期每天 6 小時連續 2 週。
-**下一步：** 語音互動外掛、外掛式 HUB 架構、6 小時穩定性測試。
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.esm.min.mjs';
+document.querySelectorAll('pre code.language-mermaid').forEach(c => {
+  const d = document.createElement('div'); d.className = 'mermaid'; d.textContent = c.textContent;
+  (c.closest('div.highlighter-rouge') || c.closest('pre')).replaceWith(d);
+});
+mermaid.initialize({ startOnLoad: false }); await mermaid.run();
+</script>

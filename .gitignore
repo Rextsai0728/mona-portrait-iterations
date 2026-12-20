@@ -1,0 +1,12 @@
+.env
+*.env
+*.blend
+*.glb
+*.pth
+*.onnx
+*.trt
+__pycache__/
+venv/
+_rec_work/
+*.toe.dir/
+CrashAutoSave*
